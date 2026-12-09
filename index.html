@@ -237,6 +237,13 @@ body.has-cmp .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .cmpl{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .cr{padding:8px 10px;border-top:1px solid var(--line)}
 .cr:first-child{border-top:0}
+.cr.hl{background:#FFF3A8;box-shadow:inset 4px 0 0 #F2B600}
+.cr.hl .cl{color:#5A4500;font-weight:700}
+.cr.hl .cv>div{color:#1B1B1B;font-weight:700}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cr.hl{background:#4A3F0E;box-shadow:inset 4px 0 0 #E8B923} :root:not([data-theme="light"]) .cr.hl .cl{color:#F3DE8A} :root:not([data-theme="light"]) .cr.hl .cv>div{color:#FFF6CC} }
+:root[data-theme="dark"] .cr.hl{background:#4A3F0E;box-shadow:inset 4px 0 0 #E8B923}
+:root[data-theme="dark"] .cr.hl .cl{color:#F3DE8A}
+:root[data-theme="dark"] .cr.hl .cv>div{color:#FFF6CC}
 .cl{font-size:12.5px;color:var(--muted);margin-bottom:3px}
 .cv{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:6px}
 .cv>div{font-size:13.5px;font-weight:500;padding:2px 6px;word-break:break-word;border-radius:6px}
@@ -554,7 +561,7 @@ html.locked #lock{display:flex;position:fixed;inset:0;z-index:100;background:var
       <button class="icon-btn" id="c-back" aria-label="뒤로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="t" id="c-title">모델 비교</div>
     </div>
-    <div class="cmp-tools"><button class="chip" id="c-diff" aria-pressed="true">다른 값만 보기</button><button class="chip" id="c-pdf">PDF</button></div>
+    <div class="cmp-tools"><button class="chip" id="c-diff" aria-pressed="false">다른 값만 보기</button><button class="chip" id="c-pdf">PDF</button></div>
     <div class="cmp-cols" id="c-cols"></div>
   </div>
   <div class="d-body" id="c-body"></div>
@@ -652,7 +659,7 @@ function newFolder(name){
 }
 
 /* ================= v1.0 공통 ================= */
-const APP_VERSION = '2.22', DATA_DATE = '2026-10-01';
+const APP_VERSION = '2.23', DATA_DATE = '2026-10-01';
 let CMP = [];
 const srcTag = r => r.source_kind==='catalog2018' ? '카탈로그 2018' : r.source_kind==='catalog' ? '카탈로그' : r.source_kind==='xls' ? (/^DVM Pro/.test(r.source_doc||'') ? 'DVM Pro 2.0' : '사양서') : 'TDB';
 const heroOf = (r,mode)=>{ let h=mode.hero(r); const t=(r.discontinued?`<span class="tag stop">${esc(r.discontinued)}</span>`:'')+(r.legacy?'<span class="tag old">이전 모델</span>':''); if(t) h=h.replace('<div class="tags">',`<div class="tags">${t}`); return h; };
@@ -1378,7 +1385,7 @@ function secRows(secs){
     const t=document.createElement('div'); t.innerHTML=s.html; const rows=[];
     t.querySelectorAll('.r').forEach(el=>{
       const l=cellText(el.querySelector('dt')), v=cellText(el.querySelector('dd'));
-      rows.push({l, v, cont: el.classList.contains('cont') || !l});
+      rows.push({l, v, cont: el.classList.contains('cont') || !l, hl: el.classList.contains('hl')});
     });
     return {id:s.id,title:s.title,rows};
   }).filter(s=>s.rows.length);
@@ -1432,7 +1439,7 @@ function toggleFav(id){ openFavSheet(id); }
 let tt; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.toggle('top', anySheet()); t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),1600); }
 
 /* ================= 비교 ================= */
-let cmpDiff = true, lastCmp = null;
+let cmpDiff = false, lastCmp = null;
 function cmpUpdateUI(){
   const n=CMP.length;
   $('#cmpbar').hidden = !n; document.body.classList.toggle('has-cmp', !!n);
@@ -1457,11 +1464,11 @@ function buildCompare(){
     s.rows.forEach(row=>{
       if(row.cont || row.l==='모델명') return;
       const k=row.l+'#'+(cnt[row.l]=(cnt[row.l]||0)+1);
-      let X=S.map.get(k); if(!X){ X={label:row.l,vals:Array(items.length).fill(null)}; S.map.set(k,X); S.keys.push(k); }
-      X.vals[i]=row.v;
+      let X=S.map.get(k); if(!X){ X={label:row.l,vals:Array(items.length).fill(null),hl:false}; S.map.set(k,X); S.keys.push(k); }
+      X.vals[i]=row.v; if(row.hl) X.hl=true;
     });
   }));
-  const secs = order.map(S=>({title:S.title, rows:S.keys.map(k=>{ const X=S.map.get(k); return {label:X.label, vals:X.vals, diff:new Set(X.vals.map(v=>v==null?'—':v)).size>1}; })})).filter(s=>s.rows.length);
+  const secs = order.map(S=>({title:S.title, rows:S.keys.map(k=>{ const X=S.map.get(k); return {label:X.label, vals:X.vals, hl:X.hl, diff:new Set(X.vals.map(v=>v==null?'—':v)).size>1}; })})).filter(s=>s.rows.length);
   return {
     items: items.map((r,i)=>({id:r._id, title:P[i].mode.title(r), sub: (isS(r) ? (S_CAT_LABEL[r.category_en]||'') : luName(r.lineup))+(r.discontinued?' · '+r.discontinued:'')+(r.legacy?' · 이전 모델':'')})),
     secs,
@@ -1477,7 +1484,7 @@ function renderCompare(){
   $('#c-cols').innerHTML = B.items.map(it=>`<div class="cmp-col"><b>${esc(it.title)}</b><small>${esc(it.sub)}</small><button data-rm="${esc(it.id)}" aria-label="빼기">×</button></div>`).join('');
   $('#c-diff').setAttribute('aria-pressed', cmpDiff);
   $('#c-body').innerHTML =
-    (secs.length ? secs.map(s=>`<section class="sec"><h2>${esc(s.title)}</h2><div class="cmpl">${s.rows.map(x=>`<div class="cr"><div class="cl">${esc(x.label)}</div><div class="cv">${x.vals.map(v=>v==null?`<div class="na">—</div>`:`<div class="${x.diff?'d':''}">${esc(v).replace(/\n/g,'<br>')}</div>`).join('')}</div></div>`).join('')}</div></section>`).join('')
+    (secs.length ? secs.map(s=>`<section class="sec"><h2>${esc(s.title)}</h2><div class="cmpl">${s.rows.map(x=>`<div class="cr${x.hl?' hl':''}"><div class="cl">${esc(x.label)}</div><div class="cv">${x.vals.map(v=>v==null?`<div class="na">—</div>`:`<div class="${x.diff?'d':''}">${esc(v).replace(/\n/g,'<br>')}</div>`).join('')}</div></div>`).join('')}</div></section>`).join('')
       : `<div class="empty"><strong>${cmpDiff?'다른 값이 없어요':'비교할 항목이 없어요'}</strong></div>`) +
     `<section class="sec"><h2>원본</h2><div class="cmpl"><div class="cr"><div class="cv">${B.src.map(s=>`<div class="sm">${esc(s).replace(/\n/g,'<br>')}</div>`).join('')}</div></div></div></section>`;
 }
@@ -1602,7 +1609,8 @@ function drawCompare(doc,B,secs){
     s.rows.forEach(r=>{
       const V=r.vals.map(v=>doc.wrap(v==null?'—':v,22,r.diff?700:400,cw-16)), mx=Math.max(...V.map(a=>a.length));
       const h=26+mx*30+18; doc.need(h); const c=doc.x;
-      doc.f(19,400); c.fillStyle='#5C6B7A'; c.fillText(r.label,M,doc.y+6);
+      if(r.hl){ c.fillStyle='#FFF3A8'; c.fillRect(M,doc.y,CW,h-1); c.fillStyle='#F2B600'; c.fillRect(M,doc.y,6,h-1); }
+      doc.f(19,r.hl?700:400); c.fillStyle=r.hl?'#5A4500':'#5C6B7A'; c.fillText(r.label,M+(r.hl?12:0),doc.y+6);
       V.forEach((a,i)=>{ const px=M+i*(cw+gap); if(r.diff){ c.fillStyle='#FFF1DC'; c.fillRect(px,doc.y+32,cw,mx*30+6); }
         doc.f(22,r.diff?700:400); c.fillStyle=r.vals[i]==null?'#9AA6B2':'#17212B'; a.forEach((ln,j)=>c.fillText(ln,px+8,doc.y+34+j*30)); });
       c.fillStyle='#E3E8ED'; c.fillRect(M,doc.y+h-1,CW,1); doc.y+=h;
@@ -1733,6 +1741,7 @@ $('#info-done').onclick = closeSheet;
 
 /* ================= 업데이트 내역 ================= */
 const CHANGELOG = [
+  {v:'v2.23', d:'2026-12-09', t:['빠른 메뉴 멀티 실외기 전체보기에서 S2+ 프라임·표준형·프레스티지 바로 밑에 각각의 Compact를 붙였어요','모델 비교가 처음부터 전체 항목을 보여줘요 (\'다른 값만 보기\'는 버튼으로 켤 수 있어요). 상세 화면처럼 주요 항목은 노란색으로 표시돼요 (비교 PDF 포함)']},
   {v:'v2.22', d:'2026-11-20', t:['이번에 추가한 신형 실외기 230개(AM***HCV***)의 제품군을 DVM S2 → DVM S2+로 바꿨어요. 빠른 메뉴도 \'S2+ 프라임·표준형·프레스티지\'로 바뀌었어요']},
   {v:'v2.21', d:'2026-11-17', t:['빠른 메뉴에 \'에러코드\'를 추가했어요. 삼성 에어컨 에러코드 599개(C·E·P·8xx GHP)를 코드·증상·부품으로 검색하고, 발생 원인과 조치 방법을 볼 수 있어요','메인 검색창에 에러코드(예: E101)를 넣으면 맨 위에 바로가기가 나와요']},
   {v:'v2.20', d:'2026-11-17', t:['DVM HOME 냉방전용 실외기 신형 9개를 추가했어요 (단배관 AJ025~060HCHNBC1, 다배관 AJ025~040HCH4BC1·AJ050HCH5BC1, TDB Ver1.01)','기존 DVM HOME 실외기 9개(MXH·RXH)는 이전 모델로 옮겼어요']},
@@ -1920,7 +1929,7 @@ function drawerSub(k){
   if(k==='o'){
     title='멀티 실외기'; const g={};
     DATA_M.filter(r=>r.unit==='odu'&&!r.discontinued&&!r.legacy).forEach(r=>{ const key=r.series+'|'+r.lineup; (g[key]=g[key]||{se:r.series,lu:r.lineup,n:0}).n++; });
-    const PRI=[['DVM S2+','프라임'],['DVM S2+','표준형'],['DVM S2+','프레스티지'],['DVM S2','프라임'],['DVM S2','표준형'],['DVM S2','프레스티지'],['DVM S2','냉방전용'],['DVM S Eco','DVM S Eco'],['DVM S Mini','DVM S Mini'],['DVM HOME','DVM HOME 단배관'],['DVM HOME','DVM HOME 다배관']];
+    const PRI=[['DVM S2+','프라임'],['DVM S2+','프라임 Compact'],['DVM S2+','표준형'],['DVM S2+','표준형 Compact'],['DVM S2+','프레스티지'],['DVM S2+','프레스티지 Compact'],['DVM S2','프라임'],['DVM S2','표준형'],['DVM S2','프레스티지'],['DVM S2','냉방전용'],['DVM S Eco','DVM S Eco'],['DVM S Mini','DVM S Mini'],['DVM HOME','DVM HOME 단배관'],['DVM HOME','DVM HOME 다배관']];
     const rank=o=>{ const i=PRI.findIndex(p=>p[0]===o.se&&p[1]===o.lu); return i<0?99:i; };
     list=Object.values(g).sort((a,b)=>rank(a)-rank(b)||b.n-a.n).map(o=>[(o.lu.startsWith(o.se)?luName(o.lu):`${seName(o.se).replace('DVM ','')} · ${luName(o.lu)}`),'m',{se:[o.se],lu:[o.lu]},o.n]);
     all=['전체 보기','m',{cat:'odu'},cntOf(DATA_M,r=>r.unit==='odu')];
