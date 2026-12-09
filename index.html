@@ -163,20 +163,20 @@ dl{margin:0;background:var(--surface);border:1px solid var(--line);border-radius
 dl .r{display:grid;grid-template-columns:minmax(110px,40%) 1fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
 dl .r:first-child,dl .r.cont{border-top:0}
 dl .r.cont{padding-top:0}
-dl .r.hl{background:#FFF3A8;box-shadow:inset 4px 0 0 #F2B600}
-dl .r.hl dt{color:#5A4500;font-weight:700}
-dl .r.hl dd{color:#1B1B1B;font-weight:700}
-dl .r.hl dd .u,dl .r.hl dd .mm{color:#6B5A1E}
+dl .r.hl{background:#FBF6E9;box-shadow:inset 3px 0 0 #D9B96A}
+dl .r.hl dt{color:#7A5F24;font-weight:600}
+dl .r.hl dd{color:var(--ink);font-weight:600}
+dl .r.hl dd .u,dl .r.hl dd .mm{color:#8A7648}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) dl .r.hl{background:#4A3F0E;box-shadow:inset 4px 0 0 #E8B923}
-  :root:not([data-theme="light"]) dl .r.hl dt{color:#F3DE8A}
-  :root:not([data-theme="light"]) dl .r.hl dd{color:#FFF6CC}
-  :root:not([data-theme="light"]) dl .r.hl dd .u,:root:not([data-theme="light"]) dl .r.hl dd .mm{color:#D9C676}
+  :root:not([data-theme="light"]) dl .r.hl{background:#2B2922;box-shadow:inset 3px 0 0 #A88A45}
+  :root:not([data-theme="light"]) dl .r.hl dt{color:#DCC488}
+  :root:not([data-theme="light"]) dl .r.hl dd{color:#EEF1F4}
+  :root:not([data-theme="light"]) dl .r.hl dd .u,:root:not([data-theme="light"]) dl .r.hl dd .mm{color:#B8A57A}
 }
-:root[data-theme="dark"] dl .r.hl{background:#4A3F0E;box-shadow:inset 4px 0 0 #E8B923}
-:root[data-theme="dark"] dl .r.hl dt{color:#F3DE8A}
-:root[data-theme="dark"] dl .r.hl dd{color:#FFF6CC}
-:root[data-theme="dark"] dl .r.hl dd .u,:root[data-theme="dark"] dl .r.hl dd .mm{color:#D9C676}
+:root[data-theme="dark"] dl .r.hl{background:#2B2922;box-shadow:inset 3px 0 0 #A88A45}
+:root[data-theme="dark"] dl .r.hl dt{color:#DCC488}
+:root[data-theme="dark"] dl .r.hl dd{color:#EEF1F4}
+:root[data-theme="dark"] dl .r.hl dd .u,:root[data-theme="dark"] dl .r.hl dd .mm{color:#B8A57A}
 dt{color:var(--muted);font-size:13.5px}
 dd{margin:0;font-size:14.5px;font-weight:500;word-break:break-word}
 dd .u{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:2px}
@@ -237,13 +237,13 @@ body.has-cmp .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .cmpl{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .cr{padding:8px 10px;border-top:1px solid var(--line)}
 .cr:first-child{border-top:0}
-.cr.hl{background:#FFF3A8;box-shadow:inset 4px 0 0 #F2B600}
-.cr.hl .cl{color:#5A4500;font-weight:700}
-.cr.hl .cv>div{color:#1B1B1B;font-weight:700}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cr.hl{background:#4A3F0E;box-shadow:inset 4px 0 0 #E8B923} :root:not([data-theme="light"]) .cr.hl .cl{color:#F3DE8A} :root:not([data-theme="light"]) .cr.hl .cv>div{color:#FFF6CC} }
-:root[data-theme="dark"] .cr.hl{background:#4A3F0E;box-shadow:inset 4px 0 0 #E8B923}
-:root[data-theme="dark"] .cr.hl .cl{color:#F3DE8A}
-:root[data-theme="dark"] .cr.hl .cv>div{color:#FFF6CC}
+.cr.hl{background:#FBF6E9;box-shadow:inset 3px 0 0 #D9B96A}
+.cr.hl .cl{color:#7A5F24;font-weight:600}
+.cr.hl .cv>div{color:var(--ink);font-weight:600}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cr.hl{background:#2B2922;box-shadow:inset 3px 0 0 #A88A45} :root:not([data-theme="light"]) .cr.hl .cl{color:#DCC488} :root:not([data-theme="light"]) .cr.hl .cv>div{color:#EEF1F4} }
+:root[data-theme="dark"] .cr.hl{background:#2B2922;box-shadow:inset 3px 0 0 #A88A45}
+:root[data-theme="dark"] .cr.hl .cl{color:#DCC488}
+:root[data-theme="dark"] .cr.hl .cv>div{color:#EEF1F4}
 .cl{font-size:12.5px;color:var(--muted);margin-bottom:3px}
 .cv{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:6px}
 .cv>div{font-size:13.5px;font-weight:500;padding:2px 6px;word-break:break-word;border-radius:6px}
@@ -368,9 +368,10 @@ details.rest .opts{margin-top:6px}
 
 /* ---------- v2.5 간결한 메뉴·필터 ---------- */
 .drawer{overflow:hidden}
-.dr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 8px}
+.dr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:0 8px}
 .dr-pill{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:13.5px;white-space:nowrap;text-align:left}
 .dr-pill .n{color:var(--muted);font-weight:500;font-size:12px}
+.dr-grid .dr-pill{min-width:0;padding:0 10px;letter-spacing:-.3px}
 .dr-pill:hover{background:var(--bg)}
 .dr-kinds{display:flex;flex-direction:column;margin:0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .dr-kind{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;background:var(--surface);width:100%;text-align:left}
@@ -659,7 +660,7 @@ function newFolder(name){
 }
 
 /* ================= v1.0 공통 ================= */
-const APP_VERSION = '2.23', DATA_DATE = '2026-10-01';
+const APP_VERSION = '2.24', DATA_DATE = '2026-10-01';
 let CMP = [];
 const srcTag = r => r.source_kind==='catalog2018' ? '카탈로그 2018' : r.source_kind==='catalog' ? '카탈로그' : r.source_kind==='xls' ? (/^DVM Pro/.test(r.source_doc||'') ? 'DVM Pro 2.0' : '사양서') : 'TDB';
 const heroOf = (r,mode)=>{ let h=mode.hero(r); const t=(r.discontinued?`<span class="tag stop">${esc(r.discontinued)}</span>`:'')+(r.legacy?'<span class="tag old">이전 모델</span>':''); if(t) h=h.replace('<div class="tags">',`<div class="tags">${t}`); return h; };
@@ -1609,8 +1610,8 @@ function drawCompare(doc,B,secs){
     s.rows.forEach(r=>{
       const V=r.vals.map(v=>doc.wrap(v==null?'—':v,22,r.diff?700:400,cw-16)), mx=Math.max(...V.map(a=>a.length));
       const h=26+mx*30+18; doc.need(h); const c=doc.x;
-      if(r.hl){ c.fillStyle='#FFF3A8'; c.fillRect(M,doc.y,CW,h-1); c.fillStyle='#F2B600'; c.fillRect(M,doc.y,6,h-1); }
-      doc.f(19,r.hl?700:400); c.fillStyle=r.hl?'#5A4500':'#5C6B7A'; c.fillText(r.label,M+(r.hl?12:0),doc.y+6);
+      if(r.hl){ c.fillStyle='#FBF6E9'; c.fillRect(M,doc.y,CW,h-1); c.fillStyle='#D9B96A'; c.fillRect(M,doc.y,4,h-1); }
+      doc.f(19,r.hl?600:400); c.fillStyle=r.hl?'#7A5F24':'#5C6B7A'; c.fillText(r.label,M+(r.hl?12:0),doc.y+6);
       V.forEach((a,i)=>{ const px=M+i*(cw+gap); if(r.diff){ c.fillStyle='#FFF1DC'; c.fillRect(px,doc.y+32,cw,mx*30+6); }
         doc.f(22,r.diff?700:400); c.fillStyle=r.vals[i]==null?'#9AA6B2':'#17212B'; a.forEach((ln,j)=>c.fillText(ln,px+8,doc.y+34+j*30)); });
       c.fillStyle='#E3E8ED'; c.fillRect(M,doc.y+h-1,CW,1); doc.y+=h;
@@ -1741,6 +1742,7 @@ $('#info-done').onclick = closeSheet;
 
 /* ================= 업데이트 내역 ================= */
 const CHANGELOG = [
+  {v:'v2.24', d:'2026-12-09', t:['상세·비교 화면과 비교 PDF에서 주요 항목을 칠하던 진한 노란색을 앱 색감에 맞는 은은한 베이지 톤으로 바꿨어요. 글씨도 덜 두껍게 해서 덜 튀어요','빠른 메뉴 \'자주 쓰는 실외기\'에도 S2+ 프라임·표준형·프레스티지 바로 밑에 각각의 컴팩트 버튼을 추가했어요']},
   {v:'v2.23', d:'2026-12-09', t:['빠른 메뉴 멀티 실외기 전체보기에서 S2+ 프라임·표준형·프레스티지 바로 밑에 각각의 Compact를 붙였어요','모델 비교가 처음부터 전체 항목을 보여줘요 (\'다른 값만 보기\'는 버튼으로 켤 수 있어요). 상세 화면처럼 주요 항목은 노란색으로 표시돼요 (비교 PDF 포함)']},
   {v:'v2.22', d:'2026-11-20', t:['이번에 추가한 신형 실외기 230개(AM***HCV***)의 제품군을 DVM S2 → DVM S2+로 바꿨어요. 빠른 메뉴도 \'S2+ 프라임·표준형·프레스티지\'로 바뀌었어요']},
   {v:'v2.21', d:'2026-11-17', t:['빠른 메뉴에 \'에러코드\'를 추가했어요. 삼성 에어컨 에러코드 599개(C·E·P·8xx GHP)를 코드·증상·부품으로 검색하고, 발생 원인과 조치 방법을 볼 수 있어요','메인 검색창에 에러코드(예: E101)를 넣으면 맨 위에 바로가기가 나와요']},
@@ -1912,7 +1914,7 @@ const cntOf = (data,fn)=>data.reduce((n,r)=>n+(!r.discontinued&&!r.legacy&&fn(r)
 function drawerHtml(){
   const O=DATA_M.filter(r=>r.unit==='odu');
   const act=(mode,spec)=>`data-go='${JSON.stringify({m:mode,s:spec}).replace(/'/g,'&#39;')}'`;
-  const quick=[['S2+ 프라임',{se:['DVM S2+'],lu:['프라임']}],['S2+ 표준형',{se:['DVM S2+'],lu:['표준형']}],['S2+ 프레스티지',{se:['DVM S2+'],lu:['프레스티지']}],['S2 냉방전용',{se:['DVM S2'],lu:['냉방전용']}],['리뉴얼',{se:['DVM S Eco']}],['컴팩트',{se:['DVM S Mini']}]]
+  const quick=[['S2+ 프라임',{se:['DVM S2+'],lu:['프라임']}],['프라임 컴팩트',{se:['DVM S2+'],lu:['프라임 Compact']}],['S2+ 표준형',{se:['DVM S2+'],lu:['표준형']}],['표준형 컴팩트',{se:['DVM S2+'],lu:['표준형 Compact']}],['S2+ 프레스티지',{se:['DVM S2+'],lu:['프레스티지']}],['프레스티지 컴팩트',{se:['DVM S2+'],lu:['프레스티지 Compact']}],['S2 냉방전용',{se:['DVM S2'],lu:['냉방전용']}],['리뉴얼',{se:['DVM S Eco']}],['컴팩트',{se:['DVM S Mini']}]]
     .map(([t,sp])=>`<button class="dr-pill" ${act('m',sp)}>${esc(t)}<span class="n">${cntOf(O,r=>(!sp.se||sp.se.includes(r.series))&&(!sp.lu||sp.lu.includes(r.lineup)))}</span></button>`).join('');
   const chev='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg>';
   const kinds=[['o','멀티 실외기',cntOf(DATA_M,r=>r.unit==='odu')],['i','멀티 실내기',cntOf(DATA_M,r=>r.unit==='idu'&&!r.etc)],['s','싱글',cntOf(DATA_S,()=>true)],['e','기타 제품',cntOf(DATA_M,r=>!!r.etc)]]
