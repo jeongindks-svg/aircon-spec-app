@@ -371,7 +371,8 @@ details.rest .opts{margin-top:6px}
 .dr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;padding:0 8px}
 .dr-pill{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:13.5px;white-space:nowrap;text-align:left}
 .dr-pill .n{color:var(--muted);font-weight:500;font-size:12px}
-.dr-grid .dr-pill{min-width:0;padding:0 10px;letter-spacing:-.3px}
+.dr-grid .dr-pill{min-width:0;padding:4px 10px;letter-spacing:-.3px;white-space:normal;line-height:1.25;text-align:left;word-break:keep-all}
+.dr-grid .dr-pill .n{flex:none}
 .dr-pill:hover{background:var(--bg)}
 .dr-kinds{display:flex;flex-direction:column;margin:0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .dr-kind{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;background:var(--surface);width:100%;text-align:left}
@@ -660,7 +661,7 @@ function newFolder(name){
 }
 
 /* ================= v1.0 공통 ================= */
-const APP_VERSION = '2.24', DATA_DATE = '2026-10-01';
+const APP_VERSION = '2.25', DATA_DATE = '2026-10-01';
 let CMP = [];
 const srcTag = r => r.source_kind==='catalog2018' ? '카탈로그 2018' : r.source_kind==='catalog' ? '카탈로그' : r.source_kind==='xls' ? (/^DVM Pro/.test(r.source_doc||'') ? 'DVM Pro 2.0' : '사양서') : 'TDB';
 const heroOf = (r,mode)=>{ let h=mode.hero(r); const t=(r.discontinued?`<span class="tag stop">${esc(r.discontinued)}</span>`:'')+(r.legacy?'<span class="tag old">이전 모델</span>':''); if(t) h=h.replace('<div class="tags">',`<div class="tags">${t}`); return h; };
@@ -1742,6 +1743,7 @@ $('#info-done').onclick = closeSheet;
 
 /* ================= 업데이트 내역 ================= */
 const CHANGELOG = [
+  {v:'v2.25', d:'2026-12-09', t:['빠른 메뉴의 컴팩트 버튼 이름을 \'S2+ 프라임 컴팩트\'처럼 S2+를 붙여서 보여줘요 (이름이 길면 두 줄로 나와요)']},
   {v:'v2.24', d:'2026-12-09', t:['상세·비교 화면과 비교 PDF에서 주요 항목을 칠하던 진한 노란색을 앱 색감에 맞는 은은한 베이지 톤으로 바꿨어요. 글씨도 덜 두껍게 해서 덜 튀어요','빠른 메뉴 \'자주 쓰는 실외기\'에도 S2+ 프라임·표준형·프레스티지 바로 밑에 각각의 컴팩트 버튼을 추가했어요']},
   {v:'v2.23', d:'2026-12-09', t:['빠른 메뉴 멀티 실외기 전체보기에서 S2+ 프라임·표준형·프레스티지 바로 밑에 각각의 Compact를 붙였어요','모델 비교가 처음부터 전체 항목을 보여줘요 (\'다른 값만 보기\'는 버튼으로 켤 수 있어요). 상세 화면처럼 주요 항목은 노란색으로 표시돼요 (비교 PDF 포함)']},
   {v:'v2.22', d:'2026-11-20', t:['이번에 추가한 신형 실외기 230개(AM***HCV***)의 제품군을 DVM S2 → DVM S2+로 바꿨어요. 빠른 메뉴도 \'S2+ 프라임·표준형·프레스티지\'로 바뀌었어요']},
@@ -1914,7 +1916,7 @@ const cntOf = (data,fn)=>data.reduce((n,r)=>n+(!r.discontinued&&!r.legacy&&fn(r)
 function drawerHtml(){
   const O=DATA_M.filter(r=>r.unit==='odu');
   const act=(mode,spec)=>`data-go='${JSON.stringify({m:mode,s:spec}).replace(/'/g,'&#39;')}'`;
-  const quick=[['S2+ 프라임',{se:['DVM S2+'],lu:['프라임']}],['프라임 컴팩트',{se:['DVM S2+'],lu:['프라임 Compact']}],['S2+ 표준형',{se:['DVM S2+'],lu:['표준형']}],['표준형 컴팩트',{se:['DVM S2+'],lu:['표준형 Compact']}],['S2+ 프레스티지',{se:['DVM S2+'],lu:['프레스티지']}],['프레스티지 컴팩트',{se:['DVM S2+'],lu:['프레스티지 Compact']}],['S2 냉방전용',{se:['DVM S2'],lu:['냉방전용']}],['리뉴얼',{se:['DVM S Eco']}],['컴팩트',{se:['DVM S Mini']}]]
+  const quick=[['S2+ 프라임',{se:['DVM S2+'],lu:['프라임']}],['S2+ 프라임 컴팩트',{se:['DVM S2+'],lu:['프라임 Compact']}],['S2+ 표준형',{se:['DVM S2+'],lu:['표준형']}],['S2+ 표준형 컴팩트',{se:['DVM S2+'],lu:['표준형 Compact']}],['S2+ 프레스티지',{se:['DVM S2+'],lu:['프레스티지']}],['S2+ 프레스티지 컴팩트',{se:['DVM S2+'],lu:['프레스티지 Compact']}],['S2 냉방전용',{se:['DVM S2'],lu:['냉방전용']}],['리뉴얼',{se:['DVM S Eco']}],['컴팩트',{se:['DVM S Mini']}]]
     .map(([t,sp])=>`<button class="dr-pill" ${act('m',sp)}>${esc(t)}<span class="n">${cntOf(O,r=>(!sp.se||sp.se.includes(r.series))&&(!sp.lu||sp.lu.includes(r.lineup)))}</span></button>`).join('');
   const chev='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg>';
   const kinds=[['o','멀티 실외기',cntOf(DATA_M,r=>r.unit==='odu')],['i','멀티 실내기',cntOf(DATA_M,r=>r.unit==='idu'&&!r.etc)],['s','싱글',cntOf(DATA_S,()=>true)],['e','기타 제품',cntOf(DATA_M,r=>!!r.etc)]]
